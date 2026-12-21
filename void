@@ -1,1 +1,9 @@
-game:GetService("Players").LocalPlayer:Kick("void is currently down for maintenance please try again later")
+local reason="Loader is invalid. We switched to polsec please use the panel in the discord server"
+pcall(function()
+    local gui=(cloneref or function(value)return value end)(game:GetService("CoreGui"))
+    local prompt=gui.RobloxPromptGui.promptOverlay.ErrorPrompt
+    prompt.TitleFrame.ErrorTitle.Text="Aqua"
+    prompt.MessageArea.ErrorFrame.ErrorMessage.Text=reason
+end)
+pcall(function()game:GetService("Players").LocalPlayer:Kick("Aqua: "..reason)end)
+error("Aqua: "..reason,0)
